@@ -1,0 +1,7 @@
+-- UPI Payments Power BI measures (fact table: upi_transactions)
+Total Volume = SUM(upi_transactions[amount_inr])
+Successful Volume = CALCULATE([Total Volume], upi_transactions[status] = "Success")
+Success Rate % = DIVIDE(CALCULATE(COUNTROWS(upi_transactions), upi_transactions[status]="Success"), COUNTROWS(upi_transactions))
+Avg Ticket Size = DIVIDE([Successful Volume], CALCULATE(COUNTROWS(upi_transactions), upi_transactions[status]="Success"))
+Peak Hour Failure % = DIVIDE(CALCULATE(COUNTROWS(upi_transactions), upi_transactions[status]="Failed", upi_transactions[hour]>=18, upi_transactions[hour]<=21), CALCULATE(COUNTROWS(upi_transactions), upi_transactions[hour]>=18, upi_transactions[hour]<=21))
+App Share % = DIVIDE(COUNTROWS(upi_transactions), CALCULATE(COUNTROWS(upi_transactions), ALL(upi_transactions[app])))
